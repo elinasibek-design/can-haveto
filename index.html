@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Going to Australia — can &amp; have to</title>
+<style>
+:root{
+  --bg:#F3F1EC; --card:#FFFFFF; --ink:#1D2A31; --muted:#66737B; --line:#E1DDD4;
+  --teal:#2C6A6C; --teal-soft:#E2EDEC; --ochre:#B06F36; --ochre-soft:#F6ECE1;
+  --green:#3B7650; --green-soft:#E2EFE5; --red:#A5463F; --red-soft:#F4E2DF; --grey-soft:#ECEAE5;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 110px}
+header .kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:600}
+header h1{font-size:34px;line-height:1.15;margin:6px 0 6px;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted)}
+header .rule{width:56px;height:3px;background:var(--ochre);border-radius:2px;margin:14px 0 0}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 18px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+section.step{display:none}
+section.step.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:27px;margin:2px 0 4px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:14px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.ru{color:var(--muted);font-size:14px}
+.tnote{background:var(--ochre-soft);border:1px solid #EAD6C1;border-left:4px solid var(--ochre);border-radius:10px;padding:12px 16px;margin:0 0 16px;font-size:15px;line-height:1.5}
+.tnote .lbl{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ochre);font-weight:700;margin-bottom:4px}
+.tnote ul{margin:4px 0 0;padding-left:18px}
+.tnote li{margin:2px 0}
+
+/* warm-up */
+.qs{display:grid;gap:10px}
+.q{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 18px;font:inherit;color:inherit;cursor:pointer;transition:opacity .2s}
+.q .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:15px}
+.q.done{opacity:.4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--grey-soft);border-radius:999px;padding:3px 11px;font-size:14px}
+
+/* grammar */
+.gcard h3{font-size:24px;margin-bottom:2px}
+.gcard.can h3{color:var(--teal)}
+.gcard.have h3{color:var(--ochre)}
+.form{background:var(--grey-soft);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:16px;line-height:1.7}
+.ex{margin:6px 0 0;padding-left:18px}
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.mist div{background:var(--grey-soft);border-radius:10px;padding:8px 12px;font-size:15px}
+.mist s{color:var(--red)}
+.mist b{color:var(--green)}
+.gaps{display:grid;gap:10px}
+.gaps p{margin:0;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.blank{font:inherit;border:none;border-bottom:2px dashed var(--teal);background:var(--teal-soft);color:var(--teal);padding:0 10px;border-radius:6px 6px 0 0;cursor:pointer;min-width:90px}
+.blank.shown{border-bottom-style:solid;font-weight:700}
+.pron{font-size:15px;color:var(--muted);margin-top:10px}
+
+/* checklist */
+.todos{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.todo{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:118px;transition:background .15s,border-color .15s}
+.todo .ic{font-size:24px}
+.todo .t{font-weight:600}
+.todo .st{margin-top:auto;font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.todo[data-s="1"]{background:var(--teal-soft);border-color:var(--teal)}
+.todo[data-s="1"] .st{color:var(--teal)}
+.todo[data-s="2"]{background:var(--grey-soft)}
+.todo[data-s="2"] .st{color:var(--muted)}
+.todo[data-s="3"]{background:var(--green-soft);border-color:var(--green)}
+.todo[data-s="3"] .st{color:var(--green)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-size:14px}
+.legend span{padding:3px 10px;border-radius:999px}
+.frames{display:flex;flex-wrap:wrap;gap:8px}
+.frames span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px}
+
+/* rating */
+.rate{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rate:last-child{border-bottom:none}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.opts button.sel[data-v="yes"]{background:var(--green-soft);border-color:var(--green);color:var(--green);font-weight:600}
+.opts button.sel[data-v="bit"]{background:var(--ochre-soft);border-color:var(--ochre);color:var(--ochre);font-weight:600}
+.opts button.sel[data-v="no"]{background:var(--red-soft);border-color:var(--red);color:var(--red);font-weight:600}
+ol.talk{margin:0;padding-left:22px}
+ol.talk li{margin:7px 0}
+
+/* true/false */
+.tf{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.tf .s{margin:0 0 10px;font-weight:600}
+.tf .opts button{min-width:76px}
+.tf .opts button.right{background:var(--green-soft);border-color:var(--green);color:var(--green);font-weight:700}
+.tf .opts button.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.tf .exp{display:none;margin:10px 0 0;font-size:15px;color:var(--ink);background:var(--grey-soft);border-radius:10px;padding:9px 12px}
+.tf.answered .exp{display:block}
+
+/* diary */
+.tblwrap{overflow-x:auto}
+table.diary{border-collapse:separate;border-spacing:6px;width:100%;min-width:620px}
+table.diary th{font-size:14px;color:var(--muted);font-weight:600;text-align:left;padding:4px 6px}
+table.diary td{border-radius:10px;padding:10px;font-size:15px;vertical-align:top;height:72px;width:18%}
+td.busy{background:var(--grey-soft)}
+td.free{background:var(--green-soft);color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13px;text-align:center;vertical-align:middle}
+.dialog{display:grid;gap:6px;margin:0}
+.dialog div{padding:8px 12px;border-radius:10px;max-width:520px}
+.dialog .a{background:var(--teal-soft)}
+.dialog .b{background:var(--grey-soft);margin-left:28px}
+
+/* role-plays */
+.rp .em{font-size:30px}
+.rp h3{margin:6px 0 4px}
+.rp .sit{color:var(--muted);margin:0 0 10px;font-size:15px}
+.rp ul{margin:0;padding-left:18px}
+.rp li{margin:4px 0}
+.slang{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.slang div{background:var(--grey-soft);border-radius:10px;padding:9px 12px}
+.slang b{display:block}
+
+/* 30 sec */
+.big{background:var(--ink);color:#fff;border-radius:18px;padding:34px 28px;text-align:center;min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.big .prompt{font-size:28px;line-height:1.25;font-weight:600}
+.big .count{font-size:14px;color:#AFC4C5;letter-spacing:.1em;text-transform:uppercase}
+.bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ochre);transition:width .2s linear}
+.ctrl{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.btn{font:inherit;font-size:16px;border-radius:999px;padding:10px 20px;cursor:pointer;border:1px solid var(--ink);background:var(--card);color:var(--ink)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.time-left{font-variant-numeric:tabular-nums;font-size:40px;font-weight:700}
+.big.over{background:var(--ochre)}
+
+/* bottom bar */
+.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(243,241,236,.94);backdrop-filter:blur(6px);border-top:1px solid var(--line);z-index:6}
+.bottom .in{max-width:980px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.bottom .pos{font-size:14px;color:var(--muted)}
+.bottom .btn{padding:8px 18px;font-size:15px}
+.bottom .btn:disabled{opacity:.3;cursor:default}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  header h1{font-size:27px}
+  h2{font-size:23px}
+  .big .prompt{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Speaking lesson · 60 min</div>
+  <h1>Going to Australia 🇦🇺<br>can &amp; have to</h1>
+  <p>Talk about your trip, your work and your plans.</p>
+  <div class="rule"></div>
+</header>
+
+
+
+<nav id="nav"></nav>
+
+<!-- 1 WARM-UP -->
+<section class="step" data-title="Warm-up">
+  <h2>1 · Warm-up</h2>
+  <p class="sub">Let's talk about Australia. Tap a question when you finish it.</p>
+  
+  <div class="qs">
+    <button class="q"><span class="n">1</span><span>What do you know about Australia? Name 3 things.</span></button>
+    <button class="q"><span class="n">2</span><span>Which Australian cities can you name? Which city are you going to?</span></button>
+    <button class="q"><span class="n">3</span><span>Why are you going to Australia? <span class="ru">— I'm going for business / to…</span></span></button>
+    <button class="q"><span class="n">4</span><span>When are you going? How long are you staying?</span></button>
+    <button class="q"><span class="n">5</span><span>How do you feel about the trip?
+      <span class="chips"><span class="chip">excited</span><span class="chip">nervous</span><span class="chip">happy</span><span class="chip">a bit scared</span><span class="chip">ready</span><span class="chip">not ready</span></span></span></button>
+  </div>
+</section>
+
+<!-- 2 GRAMMAR -->
+<section class="step" data-title="Quick look">
+  <h2>2 · can &amp; have to — quick look</h2>
+  <p class="sub">Two small words — a lot of conversations.</p>
+  
+  <div class="grid g2">
+    <div class="card gcard can">
+      <h3>can</h3>
+      <span class="ru">могу · умею · можно</span>
+      <div class="form">I / you / he / she / we / they <b>can</b> go.<br>I <b>can't</b> go.<br><b>Can</b> you go? — Yes, I <b>can</b>. / No, I <b>can't</b>.</div>
+      <ul class="ex"><li>I <b>can</b> speak Russian and a little English.</li><li>I <b>can't</b> drive on the left.</li><li><b>Can</b> I pay by card?</li></ul>
+    </div>
+    <div class="card gcard have">
+      <h3>have to</h3>
+      <span class="ru">надо · приходится · обязан</span>
+      <div class="form">I / you / we / they <b>have to</b> go.<br>He / she <b>has to</b> go.<br>I <b>don't have to</b> go. <span class="ru">(не обязательно)</span><br><b>Do</b> you <b>have to</b> go? — Yes, I <b>do</b>. / No, I <b>don't</b>.</div>
+      <ul class="ex"><li>I <b>have to</b> get a visa.</li><li>My partner <b>has to</b> sign the contract.</li><li>I <b>don't have to</b> wear a suit.</li></ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Be careful</h3>
+    <div class="mist">
+      <div><s>I can to go</s> → <b>I can go</b></div>
+      <div><s>He have to</s> → <b>He has to</b></div>
+      <div><s>Do you can…?</s> → <b>Can you…?</b></div>
+      <div><s>I don't can</s> → <b>I can't</b></div>
+    </div>
+  </div>
+  <h3 style="margin-top:20px">Say it! Then tap the gap.</h3>
+  <div class="gaps">
+    <p>1. In Australia, you <button class="blank" data-a="have to">?</button> drive on the left.</p>
+    <p>2. <button class="blank" data-a="Can">?</button> I pay by card?</p>
+    <p>3. I <button class="blank" data-a="can't">?</button> speak English very well — yet!</p>
+    <p>4. Her flight is at 7 a.m. She <button class="blank" data-a="has to">?</button> get up at 4.</p>
+    <p>5. It's Saturday. I <button class="blank" data-a="don't have to">?</button> go to work.</p>
+    <p>6. <button class="blank" data-a="Do">?</button> you have to show your passport?</p>
+  </div>
+</section>
+
+<!-- 3 BEFORE THE TRIP -->
+<section class="step" data-title="Before the trip">
+  <h2>3 · Before the trip</h2>
+  <p class="sub">What do you have to do before you go? Tap each card and say a sentence.</p>
+  
+  <div class="legend">
+    <span style="background:var(--teal-soft);color:var(--teal)">1 tap — I have to</span>
+    <span style="background:var(--grey-soft);color:var(--muted)">2 taps — I don't have to</span>
+    <span style="background:var(--green-soft);color:var(--green)">3 taps — Done ✓</span>
+  </div>
+  <div class="todos">
+    <button class="todo"><span class="ic">🛂</span><span class="t">get a visa</span><span class="ru">оформить визу</span><span class="st"></span></button>
+    <button class="todo"><span class="ic">✈️</span><span class="t">buy plane tickets</span><span class="ru">купить билеты</span><span class="st"></span></button>
+    <button class="todo"><span class="ic">🏨</span><span class="t">book a hotel</span><span class="ru">забронировать отель</span><span class="st"></span></button>
+    <button class="todo"><span class="ic">📄</span><span class="t">get travel insurance</span><span class="ru">оформить страховку</span><span class="st"></span></button>
+    <button class="todo"><span class="ic">💳</span><span class="t">get a foreign bank card</span><span class="ru">иностранная карта</span><span class="st"></span></button>
+    <button class="todo"><span class="ic">💵</span><span class="t">change money</span><span class="ru">обменять деньги</span><span class="st"></span></button>
+    <button class="todo"><span class="ic">🔌</span><span class="t">buy an adapter</span><span class="ru">переходник для розетки</span><span class="st"></span></button>
+    <button class="todo"><span class="ic">📱</span><span class="t">get a SIM card</span><span class="ru">сим-карта</span><span class="st"></span></button>
+    <button class="todo"><span class="ic">👔</span><span class="t">pack a suit</span><span class="ru">взять костюм</span><span class="st"></span></button>
+    <button class="todo"><span class="ic">💼</span><span class="t">prepare a presentation</span><span class="ru">подготовить презентацию</span><span class="st"></span></button>
+    <button class="todo"><span class="ic">🎁</span><span class="t">buy presents for partners</span><span class="ru">подарки партнёрам</span><span class="st"></span></button>
+    <button class="todo"><span class="ic">📚</span><span class="t">practise English</span><span class="ru">практиковать английский</span><span class="st"></span></button>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Say it like this</h3>
+    <div class="frames"><span>I <b>have to</b> get a visa.</span><span>I <b>don't have to</b> change money.</span><span>My assistant <b>has to</b> book a hotel.</span><span>Tickets? <b>Done!</b> I already have them.</span></div>
+    <h3 style="margin-top:16px">Talk more</h3>
+    <ol class="talk">
+      <li>What's the most difficult thing on the list? Why?</li>
+      <li>Who helps you? What does he / she have to do?</li>
+      <li>What do you have to take with you? What can't you forget?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4 CAN YOU -->
+<section class="step" data-title="Can you…?">
+  <h2>4 · Can you…?</h2>
+  <p class="sub">You, English and business. Be honest!</p>
+  
+  <div class="card">
+    <div class="rate"><div>Can you <b>introduce yourself</b> in English?</div><div class="opts"><button data-v="yes">I can</button><button data-v="bit">A little</button><button data-v="no">I can't yet</button></div></div>
+    <div class="rate"><div>Can you <b>talk about your company</b>?</div><div class="opts"><button data-v="yes">I can</button><button data-v="bit">A little</button><button data-v="no">I can't yet</button></div></div>
+    <div class="rate"><div>Can you <b>make a phone call</b> in English?</div><div class="opts"><button data-v="yes">I can</button><button data-v="bit">A little</button><button data-v="no">I can't yet</button></div></div>
+    <div class="rate"><div>Can you <b>understand an Australian accent</b>?</div><div class="opts"><button data-v="yes">I can</button><button data-v="bit">A little</button><button data-v="no">I can't yet</button></div></div>
+    <div class="rate"><div>Can you <b>write a business email</b>?</div><div class="opts"><button data-v="yes">I can</button><button data-v="bit">A little</button><button data-v="no">I can't yet</button></div></div>
+    <div class="rate"><div>Can you <b>read a contract</b> in English?</div><div class="opts"><button data-v="yes">I can</button><button data-v="bit">A little</button><button data-v="no">I can't yet</button></div></div>
+    <div class="rate"><div>Can you <b>make small talk</b>? <span class="ru">(weather, sport, family)</span></div><div class="opts"><button data-v="yes">I can</button><button data-v="bit">A little</button><button data-v="no">I can't yet</button></div></div>
+    <div class="rate"><div>Can you <b>give a presentation</b>?</div><div class="opts"><button data-v="yes">I can</button><button data-v="bit">A little</button><button data-v="no">I can't yet</button></div></div>
+    <div class="rate"><div>Can you <b>drive on the left</b>?</div><div class="opts"><button data-v="yes">I can</button><button data-v="bit">A little</button><button data-v="no">I can't yet</button></div></div>
+  </div>
+  <div class="card">
+    <h3>Talk more</h3>
+    <ol class="talk">
+      <li>What can your company do? What do you make or sell?</li>
+      <li>Why Australia? What can you do there that you can't do in Russia?</li>
+      <li>What do you have to do every day at work?</li>
+      <li>What don't you have to do? Who does it for you?</li>
+      <li>What can't you do in English yet? What do you have to learn first?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 TRUE OR FALSE -->
+<section class="step" data-title="True or false">
+  <h2>5 · Australia: true or false?</h2>
+  <p class="sub">Guess first: “I think it's true / false because…”</p>
+  
+  <div class="grid g2">
+    <div class="tf" data-a="T"><p class="s">1. In Australia, you have to drive on the left.</p><div class="opts"><button data-v="T">True</button><button data-v="F">False</button></div><p class="exp">True — like in the UK. The steering wheel is on the right.</p></div>
+    <div class="tf" data-a="F"><p class="s">2. You have to tip in restaurants.</p><div class="opts"><button data-v="T">True</button><button data-v="F">False</button></div><p class="exp">False — you don't have to tip. But you can leave a tip for very good service.</p></div>
+    <div class="tf" data-a="T"><p class="s">3. Australian citizens have to vote in elections.</p><div class="opts"><button data-v="T">True</button><button data-v="F">False</button></div><p class="exp">True — voting is compulsory <span class="ru">(обязательно)</span>. If you don't vote, you have to pay a fine <span class="ru">(штраф)</span>.</p></div>
+    <div class="tf" data-a="F"><p class="s">4. You can bring any food into Australia — no problem.</p><div class="opts"><button data-v="T">True</button><button data-v="F">False</button></div><p class="exp">False — you have to declare <span class="ru">(декларировать)</span> food at the airport. You can't bring a lot of things: meat, fruit, eggs…</p></div>
+    <div class="tf" data-a="F"><p class="s">5. You can smoke inside restaurants and cafés.</p><div class="opts"><button data-v="T">True</button><button data-v="F">False</button></div><p class="exp">False — you can't smoke inside.</p></div>
+    <div class="tf" data-a="T"><p class="s">6. You have to wear a helmet on a bicycle.</p><div class="opts"><button data-v="T">True</button><button data-v="F">False</button></div><p class="exp">True — it's the law. You can get a fine.</p></div>
+    <div class="tf" data-a="T"><p class="s">7. You can pay by card almost everywhere.</p><div class="opts"><button data-v="T">True</button><button data-v="F">False</button></div><p class="exp">True — Australians pay by card or phone almost everywhere.</p></div>
+    <div class="tf" data-a="T"><p class="s">8. In Sydney, you can swim in the ocean in December.</p><div class="opts"><button data-v="T">True</button><button data-v="F">False</button></div><p class="exp">True — December is summer in Australia! Many people have Christmas on the beach.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>And in Russia?</h3>
+    <ol class="talk">
+      <li>Do you have to tip in Russia? How much?</li>
+      <li>What can you do in Russia that you can't do in Australia?</li>
+      <li>What do you have to do when you start a business in Russia?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6 CAN WE MEET -->
+<section class="step" data-title="Can we meet?">
+  <h2>6 · Can we meet?</h2>
+  <p class="sub">You are in Sydney for one week. Kate, an Australian business partner, wants to meet. Look at your diary and find a time.</p>
+  
+  <div class="card">
+    <h3>Your diary — Vitaliy in Sydney</h3>
+    <div class="tblwrap"><table class="diary">
+      <thead><tr><th></th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead>
+      <tbody>
+        <tr><th>Morning</th><td class="busy">✈️ arrive in Sydney</td><td class="free">free</td><td class="busy">🏢 look at an office</td><td class="busy">💻 English lesson</td><td class="free">free</td></tr>
+        <tr><th>Afternoon</th><td class="busy">😴 sleep!</td><td class="busy">🏦 go to the bank</td><td class="free">free</td><td class="busy">⚖️ meet a lawyer</td><td class="busy">📞 call the team in Moscow</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>Useful phrases</h3>
+    <div class="dialog">
+      <div class="a">Can you meet on Tuesday morning?</div>
+      <div class="b">Sorry, I can't. I have to go to the bank.</div>
+      <div class="a">What about Wednesday afternoon?</div>
+      <div class="b">Yes, I can. That's fine. / Perfect!</div>
+      <div class="a">Great! See you on Wednesday.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 ROLE-PLAYS -->
+<section class="step" data-title="Role-plays">
+  <h2>7 · Role-plays</h2>
+  <p class="sub">Read the phrases for 1 minute. Then — action!</p>
+  
+  <div class="grid g3">
+    <div class="card rp">
+      <div class="em">🛂</div>
+      <h3>At the airport</h3>
+      <p class="sit">You arrive in Sydney. Passport control and customs. You have some chocolate and sausage in your bag.</p>
+      <ul>
+        <li>I'm here on business.</li>
+        <li>For one week.</li>
+        <li>Do I have to declare this?</li>
+        <li>Can I keep it?</li>
+        <li>Sorry, can you repeat that, please?</li>
+        <li>Can you speak more slowly, please?</li>
+      </ul>
+      
+    </div>
+    <div class="card rp">
+      <div class="em">🏨</div>
+      <h3>At the hotel</h3>
+      <p class="sit">It's 9 a.m. Check-in is at 2 p.m. You are very tired after the flight.</p>
+      <ul>
+        <li>Can I check in now?</li>
+        <li>Can I leave my bag here?</li>
+        <li>Do I have to pay now?</li>
+        <li>What time do I have to check out?</li>
+        <li>Can I have a late check-out?</li>
+        <li>Is breakfast included?</li>
+      </ul>
+      
+    </div>
+    <div class="card rp">
+      <div class="em">🍽️</div>
+      <h3>Business lunch</h3>
+      <p class="sit">You have lunch with Kate. Tell her about your company. Then ask for the bill.</p>
+      <ul>
+        <li>My company can…</li>
+        <li>In Australia, we want to…</li>
+        <li>Can you help us with…?</li>
+        <li>Can we have the bill, please?</li>
+        <li>Can I pay by card?</li>
+        <li>Do I have to leave a tip?</li>
+      </ul>
+      
+    </div>
+  </div>
+  <div class="card">
+    <h3>Bonus: Aussie English 🦘</h3>
+    <div class="slang">
+      <div><b>G'day!</b><span class="ru">Hello!</span></div>
+      <div><b>No worries</b><span class="ru">No problem</span></div>
+      <div><b>mate</b><span class="ru">friend, buddy</span></div>
+      <div><b>arvo</b><span class="ru">afternoon</span></div>
+      <div><b>brekkie</b><span class="ru">breakfast</span></div>
+      <div><b>Cheers!</b><span class="ru">Thanks!</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 THIRTY SECONDS -->
+<section class="step" data-title="30 seconds">
+  <h2>8 · Talk for 30 seconds</h2>
+  <p class="sub">Get a card. Start the timer. Don't stop talking!</p>
+  
+  <div class="big" id="big">
+    <div class="count" id="cnt">Card 1</div>
+    <div class="prompt" id="prompt">Tap “New card”</div>
+    <div class="time-left" id="tl">0:30</div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+  <div class="ctrl">
+    <button class="btn" id="newCard">New card</button>
+    <button class="btn primary" id="start">Start</button>
+    <button class="btn" id="len">30 sec</button>
+  </div>
+</section>
+
+<!-- 9 HOMEWORK -->
+<section class="step" data-title="Homework">
+  <h2>Homework 🎙️</h2>
+  <p class="sub">Send me a voice message — 1 minute.</p>
+  
+  <div class="card">
+    <h3>My trip to Australia</h3>
+    <ol class="talk">
+      <li>What do you <b>have to</b> do before the trip?</li>
+      <li>What <b>can</b> you do in Australia? What do you want to do there?</li>
+      <li>What <b>can't</b> you do in English yet? What do you <b>have to</b> practise?</li>
+    </ol>
+    <p class="ru" style="margin:12px 0 0">Tip: listen to your message once and record it again. The second time is always better!</p>
+  </div>
+  <div class="card" style="text-align:center">
+    <div style="font-size:34px">🇦🇺</div>
+    <h3 style="margin:6px 0 0">Good job! No worries, mate — you can do it.</h3>
+  </div>
+</section>
+
+</div>
+
+<div class="bottom"><div class="in">
+  <button class="btn" id="prev">← Back</button>
+  <span class="pos" id="pos"></span>
+  <button class="btn primary" id="next">Next →</button>
+</div></div>
+
+<script>
+(function(){
+  var steps=[].slice.call(document.querySelectorAll('section.step'));
+  var nav=document.getElementById('nav');
+  var cur=0;
+  steps.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.textContent=(i<8?(i+1)+' · ':'')+s.getAttribute('data-title');
+    b.addEventListener('click',function(){show(i)});
+    nav.appendChild(b);
+  });
+  function show(i){
+    cur=Math.max(0,Math.min(steps.length-1,i));
+    steps.forEach(function(s,j){s.classList.toggle('on',j===cur)});
+    [].forEach.call(nav.children,function(b,j){b.classList.toggle('on',j===cur)});
+    document.getElementById('pos').textContent=(cur+1)+' / '+steps.length;
+    document.getElementById('prev').disabled=cur===0;
+    document.getElementById('next').disabled=cur===steps.length-1;
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.getElementById('prev').onclick=function(){show(cur-1)};
+  document.getElementById('next').onclick=function(){show(cur+1)};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight')show(cur+1);
+    if(e.key==='ArrowLeft')show(cur-1);
+  });
+  show(0);
+
+  // warm-up questions
+  [].forEach.call(document.querySelectorAll('.q'),function(q){
+    q.addEventListener('click',function(){q.classList.toggle('done')});
+  });
+
+  // gaps
+  [].forEach.call(document.querySelectorAll('.blank'),function(b){
+    b.addEventListener('click',function(){
+      var shown=b.classList.toggle('shown');
+      b.textContent=shown?b.getAttribute('data-a'):'?';
+    });
+  });
+
+  // checklist
+  var labels=['','I have to','I don’t have to','Done ✓'];
+  [].forEach.call(document.querySelectorAll('.todo'),function(t){
+    t.setAttribute('data-s','0');
+    t.addEventListener('click',function(){
+      var s=(parseInt(t.getAttribute('data-s'),10)+1)%4;
+      t.setAttribute('data-s',s);
+      t.querySelector('.st').textContent=labels[s];
+    });
+  });
+
+  // self-rating
+  [].forEach.call(document.querySelectorAll('.rate .opts'),function(o){
+    o.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b)return;
+      [].forEach.call(o.children,function(x){x.classList.toggle('sel',x===b)});
+    });
+  });
+
+  // true / false
+  [].forEach.call(document.querySelectorAll('.tf'),function(tf){
+    var a=tf.getAttribute('data-a');
+    tf.querySelector('.opts').addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b)return;
+      [].forEach.call(this.children,function(x){
+        x.classList.remove('right','wrong');
+        if(x.getAttribute('data-v')===a)x.classList.add('right');
+        else if(x===b)x.classList.add('wrong');
+      });
+      tf.classList.add('answered');
+    });
+  });
+
+  // 30-second cards
+  var prompts=[
+    '3 things you have to do before your trip',
+    '3 things you can do in English now',
+    'Something you can’t do, but want to learn',
+    'What does a good boss have to do?',
+    'What can tourists do in Sydney?',
+    'What do you have to do every Monday?',
+    'Things you don’t have to do on holiday',
+    'What can your company do better than others?',
+    'What do you have to take to Australia?',
+    'What can’t you do on a plane?',
+    'Your perfect day in Australia — what can you do?',
+    'What do people have to do to learn English fast?',
+    'What can you cook?',
+    'What do you have to do at the airport?',
+    'What can’t you live without?',
+    'What does your family have to do when you are away?'
+  ];
+  var deck=[],n=0,len=30,left=30,timer=null;
+  var P=document.getElementById('prompt'),C=document.getElementById('cnt'),
+      TL=document.getElementById('tl'),BAR=document.getElementById('bar'),
+      BIG=document.getElementById('big'),ST=document.getElementById('start'),LEN=document.getElementById('len');
+  function fmt(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+  function reset(){clearInterval(timer);timer=null;left=len;TL.textContent=fmt(left);BAR.style.width='0';BIG.classList.remove('over');ST.textContent='Start'}
+  function newCard(){
+    if(!deck.length){deck=prompts.slice();for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t}}
+    n++;P.textContent=deck.pop();C.textContent='Card '+n;reset();
+  }
+  document.getElementById('newCard').onclick=newCard;
+  ST.onclick=function(){
+    if(timer){reset();return}
+    if(P.textContent.indexOf('Tap')===0)newCard();
+    left=len;ST.textContent='Stop';
+    timer=setInterval(function(){
+      left--;TL.textContent=fmt(Math.max(left,0));
+      BAR.style.width=((len-left)/len*100)+'%';
+      if(left<=0){clearInterval(timer);timer=null;BIG.classList.add('over');TL.textContent='Time!';ST.textContent='Start'}
+    },1000);
+  };
+  LEN.onclick=function(){len=len===30?45:(len===45?60:30);LEN.textContent=len+' sec';reset()};
+})();
+</script>
+</body>
+</html>
